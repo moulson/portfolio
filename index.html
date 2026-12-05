@@ -1,21 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <script>document.documentElement.classList.add("js");</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf8f5" />
     <meta
       name="description"
       content="Dan Moulson — freelance web designer and developer. Bespoke websites, e-commerce, hosting and ongoing support."
     />
-    <meta property="og:title" content="Dan Moulson Web Solutions" />
+    <title>Dan Moulson — Web Design &amp; Development</title>
+    <link rel="canonical" href="https://danmoulson.com/" />
+    <meta property="og:title" content="Dan Moulson — Web Design &amp; Development" />
     <meta
       property="og:description"
       content="Bespoke web design and development for businesses across the UK."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://danmoulson.com/" />
-    <title>Dan Moulson — Web Design &amp; Development</title>
+    <meta property="og:image" content="https://danmoulson.com/assets/img/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dan Moulson — websites built with care, designed to grow with you." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dan Moulson — Web Design &amp; Development" />
+    <meta
+      name="twitter:description"
+      content="Bespoke web design and development for businesses across the UK."
+    />
+    <meta name="twitter:image" content="https://danmoulson.com/assets/img/og.jpg" />
+    <meta name="twitter:image:alt" content="Dan Moulson — websites built with care, designed to grow with you." />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -23,6 +40,36 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/assets/css/site.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://danmoulson.com/#dan",
+            "name": "Dan Moulson",
+            "url": "https://danmoulson.com/",
+            "email": "dan@danmoulson.com",
+            "telephone": "+447878036930",
+            "jobTitle": "Web Designer and Developer",
+            "description": "Web designer and developer with over a decade of experience building bespoke CMS and e-commerce sites.",
+            "sameAs": ["https://linkedin.com/in/dan-moulson"]
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://danmoulson.com/#service",
+            "name": "Dan Moulson Web Solutions",
+            "url": "https://danmoulson.com/",
+            "email": "dan@danmoulson.com",
+            "telephone": "+447878036930",
+            "image": "https://danmoulson.com/assets/img/og.jpg",
+            "description": "Bespoke websites, e-commerce, hosting and ongoing support for businesses across the UK.",
+            "areaServed": "United Kingdom",
+            "founder": { "@id": "https://danmoulson.com/#dan" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -66,6 +113,7 @@
         <a href="#work">Work</a>
         <a href="#pricing">Pricing</a>
         <a href="#contact">Contact</a>
+        <a href="#contact" class="nav-mobile__cta" data-highlight="contact-email,contact-phone">Get a quote</a>
       </nav>
     </header>
 
@@ -73,9 +121,9 @@
       <section class="hero">
         <div class="container hero__grid">
           <div class="hero__content reveal">
+            <p class="hero__eyebrow">Freelance web design &amp; development</p>
             <h1 class="hero__title">
-              Websites built with care,<br />
-              <em>designed to grow</em> with you
+              Websites built with care, <em>designed to grow</em> with you
             </h1>
             <p class="hero__lead">
               I'm Dan Moulson — a web designer and developer with over a decade
@@ -86,11 +134,21 @@
               <a href="#contact" class="btn btn--primary" data-highlight="contact-email,contact-phone">Start a project</a>
               <a href="#work" class="btn btn--secondary" data-highlight="work-showcase">View my work</a>
             </div>
+            <ul class="hero__trust">
+              <li>Over a decade building websites</li>
+              <li>
+                Live e-commerce build:
+                <a href="https://crimsoncresties.com">Crimson Cresties</a>
+              </li>
+              <li>Reply within one working day</li>
+            </ul>
           </div>
 
-          <div class="hero__visual reveal reveal--delay-2" aria-hidden="true">
+          <div class="hero__visual reveal reveal--delay-2">
             <div class="profile-card">
-              <span class="profile-card__initials">DM</span>
+              <!-- Portrait: save a 4:5 photo as /assets/img/portrait.webp and uncomment the next line. object-fit: contain keeps it uncropped. -->
+              <!-- <img class="profile-card__photo" src="/assets/img/portrait.webp" alt="Dan Moulson, web designer and developer"> -->
+              <span class="profile-card__initials" aria-hidden="true">DM</span>
               <div class="profile-card__label">
                 <div class="profile-card__name">Dan Moulson</div>
                 <div class="profile-card__role">Web Designer &amp; Developer</div>
@@ -171,40 +229,70 @@
             </p>
           </header>
 
-          <div class="card-grid card-grid--3">
-            <article class="project-card reveal" id="work-showcase">
-              <div class="project-card__thumb project-card__thumb--crimson">
-                <span class="project-card__brand"></span>
-              </div>
-              <div class="project-card__body">
-                <h3 class="project-card__title">Crimson Cresties</h3>
-                <p class="project-card__desc">
-                  E-commerce site for an exotic crested gecko breeder, built
-                  around how the business actually sells and manages stock.
-                </p>
-                <div class="project-card__actions">
-                  <button
-                    type="button"
-                    class="project-card__link project-card__action"
-                    data-modal-open="crimson-cresties-modal"
-                  >
-                    See more
-                  </button>
-                  <a
-                    href="https://www.crimsoncresties.com"
-                    class="project-card__link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Visit site
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M7 17L17 7M17 7H7M17 7v10" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </a>
+          <article class="case-study reveal" id="work-showcase">
+            <div class="case-study__stage">
+              <div class="case-study__browser">
+                <div class="case-study__chrome" aria-hidden="true">
+                  <span></span><span></span><span></span>
                 </div>
+                <picture>
+                  <source srcset="/assets/img/crimson-cresties.webp" type="image/webp" />
+                  <img
+                    src="/assets/img/crimson-cresties.jpg"
+                    width="1280"
+                    height="800"
+                    alt="Crimson Cresties homepage, with crested geckos and care supplies for sale."
+                  />
+                </picture>
               </div>
-            </article>
-          </div>
+            </div>
+            <div class="case-study__body">
+              <ul class="case-study__tags">
+                <li>E-commerce</li>
+                <li>Bespoke CMS</li>
+                <li>MorphMarket sync</li>
+              </ul>
+              <h3 class="case-study__title">Crimson Cresties</h3>
+              <p class="case-study__desc">
+                E-commerce site for an exotic crested gecko breeder, built
+                around how the business actually sells and manages stock.
+              </p>
+              <ul class="case-study__outcomes">
+                <li>Listings sync automatically between the website and MorphMarket</li>
+                <li>Product pages, secure checkout and payments</li>
+                <li>One admin area for stock, orders and fulfilment</li>
+              </ul>
+              <div class="case-study__actions">
+                <button
+                  type="button"
+                  class="btn btn--primary"
+                  data-modal-open="crimson-cresties-modal"
+                  aria-label="Read the case study about Crimson Cresties"
+                >
+                  Read the case study
+                </button>
+                <a
+                  href="https://crimsoncresties.com"
+                  class="btn btn--secondary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit site
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H7M17 7v10" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Client quote: remove hidden, then put the quote in the paragraph and the name in the citation. -->
+          <figure class="case-quote" hidden>
+            <blockquote>
+              <p class="case-quote__text"></p>
+            </blockquote>
+            <figcaption class="case-quote__cite"></figcaption>
+          </figure>
         </div>
       </section>
 
@@ -219,40 +307,55 @@
             </p>
           </header>
 
-          <div class="card-grid card-grid--3">
+          <div class="pricing-grid">
             <article class="pricing-card reveal reveal--delay-1">
               <h3 class="pricing-card__name">Starter</h3>
+              <p class="pricing-card__for">A clean, fast site for a small business</p>
+              <!-- Price: put the pound figure in this span (digits only). Empty stays hidden and leaves no gap. It renders as "from £" plus the figure. -->
+              <p class="pricing-card__price"><span class="pricing-card__from">from</span>£<span class="pricing-card__amount"></span></p>
+              <p class="pricing-card__billing">One-off build</p>
               <ul class="pricing-card__list">
                 <li>Domain name included</li>
                 <li>Hosting &amp; SSL included</li>
                 <li>Unlimited pages</li>
               </ul>
-              <a href="#contact" class="btn btn--secondary" data-highlight="contact-email,contact-phone">Get in touch</a>
+              <a href="#contact" class="btn btn--secondary" data-highlight="contact-email,contact-phone">Ask about Starter</a>
             </article>
 
             <article class="pricing-card pricing-card--featured reveal reveal--delay-2" id="pricing-featured">
-              <span class="pricing-card__badge">Popular</span>
+              <span class="pricing-card__badge">Best for online shops</span>
               <h3 class="pricing-card__name">E-Commerce</h3>
+              <p class="pricing-card__for">Sell online with your own checkout</p>
+              <!-- Price: put the pound figure in this span (digits only). Empty stays hidden and leaves no gap. It renders as "from £" plus the figure. -->
+              <p class="pricing-card__price"><span class="pricing-card__from">from</span>£<span class="pricing-card__amount"></span></p>
+              <p class="pricing-card__billing">One-off build</p>
               <ul class="pricing-card__list">
+                <li class="is-lead">Everything in Starter, plus:</li>
                 <li>Domain &amp; email</li>
-                <li>Free hosting &amp; SSL</li>
-                <li>Unlimited pages</li>
-                <li>Dynamic content<li>
-                <li>Bespoke features</li>
                 <li>Payment gateways</li>
+                <li>Dynamic content</li>
+                <li>Bespoke features</li>
               </ul>
-              <a href="#contact" class="btn btn--primary" data-highlight="contact-email,contact-phone">Get in touch</a>
+              <a href="#contact" class="btn btn--primary" data-highlight="contact-email,contact-phone">Discuss an online shop</a>
             </article>
 
             <article class="pricing-card reveal reveal--delay-3">
               <h3 class="pricing-card__name">Enterprise</h3>
-              <p class="pricing-card__note">
-                Custom solutions tailored to your requirements, with a free
-                consultation to scope the work.
-              </p>
-              <a href="#contact" class="btn btn--secondary" data-highlight="contact-email,contact-phone">Book a call</a>
+              <p class="pricing-card__for">Complex needs beyond a standard shop</p>
+              <p class="pricing-card__custom">Custom</p>
+              <p class="pricing-card__billing">Scoped with a free consultation</p>
+              <ul class="pricing-card__list">
+                <li>Custom integrations</li>
+                <li>Complex workflows</li>
+                <li>Free consultation to scope the work</li>
+              </ul>
+              <a href="#contact" class="btn btn--secondary" data-highlight="contact-email,contact-phone">Book a free call</a>
             </article>
           </div>
+
+          <p class="pricing-footnote">Prices are starting points; every project is quoted individually.</p>
+          <!-- Hosting figure: replace this sentence once the monthly price is confirmed, for example "Hosting & support after launch: £… / month, or included." -->
+          <p class="pricing-support">Hosting &amp; support after launch is agreed in the quote.</p>
         </div>
       </section>
 
@@ -268,24 +371,35 @@
           </header>
 
           <div class="contact-panel reveal">
-            <div>
-              <p class="contact-panel__intro">
-                The quickest way to reach me is by email or phone. I typically
-                respond within one working day.
-              </p>
-              <div class="contact-panel__actions">
-                <a
-                  href="mailto:dan@danmoulson.com?subject=Website%20enquiry"
-                  class="btn btn--primary"
-                  data-highlight="contact-email"
-                >
-                  Send an email
-                </a>
-              </div>
+            <div class="contact-next">
+              <h3 class="contact-next__title">What happens next</h3>
+              <ol class="contact-steps">
+                <li>
+                  <span class="contact-steps__num" aria-hidden="true">1</span>
+                  <div>
+                    <strong>I reply within one working day</strong>
+                    <p>With questions, or a time that suits you.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-steps__num" aria-hidden="true">2</span>
+                  <div>
+                    <strong>A short call to scope the work</strong>
+                    <p>What you sell, what you need, and any deadline.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-steps__num" aria-hidden="true">3</span>
+                  <div>
+                    <strong>You get a fixed quote</strong>
+                    <p>A clear price and timeline. No obligation.</p>
+                  </div>
+                </li>
+              </ol>
             </div>
 
             <div class="contact-methods">
-              <a href="mailto:dan@danmoulson.com" class="contact-method" id="contact-email">
+              <a href="mailto:dan@danmoulson.com?subject=Website%20enquiry" class="contact-method contact-method--primary" id="contact-email">
                 <span class="contact-method__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -298,7 +412,7 @@
                 </span>
               </a>
 
-              <a href="tel:07878036930" class="contact-method" id="contact-phone">
+              <a href="tel:+447878036930" class="contact-method" id="contact-phone">
                 <span class="contact-method__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
@@ -352,6 +466,7 @@
       aria-modal="true"
       aria-hidden="true"
       aria-labelledby="crimson-cresties-modal-title"
+      inert
     >
       <div class="modal__backdrop" data-modal-close></div>
       <div class="modal__dialog">
@@ -411,7 +526,7 @@
         </div>
         <footer class="modal__footer">
           <a
-            href="https://www.crimsoncresties.com"
+            href="https://crimsoncresties.com"
             class="btn btn--primary"
             target="_blank"
             rel="noopener noreferrer"

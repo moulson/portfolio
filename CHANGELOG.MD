@@ -2,6 +2,44 @@
 
 All notable changes to this project are documented in this file.
 
+## [2.2.0] — 2026-12-05
+
+### Fixed
+
+- Mobile navigation now opens as an opaque panel. The header blur no longer traps the fixed menu.
+- Gold fills use ink text, and gold text on cream uses a darker gold that meets WCAG AA.
+- Tap targets for card links, footer links, the menu button, and the modal close control are at least 44px.
+- Services and pricing stay one column below 900px, so a card is no longer left on its own row.
+- Removed the forced line break in the hero headline.
+- Closed the broken list item in the e-commerce package.
+- The case-study modal keeps the rest of the page inert, traps focus, and returns focus to the button that opened it.
+- Email and phone links open immediately. The highlight no longer delays them.
+- Sections stay visible when JavaScript is off.
+- Focus rings use one outline across the site.
+
+### Added
+
+- "Get a quote" in the mobile menu.
+- Hero eyebrow and a trust row with facts already on the site.
+- Featured Crimson Cresties case study, with a screenshot of the live site.
+- A hidden client-quote block, ready for real wording.
+- Package lines for who each tier is for, and a price slot that stays hidden until a figure is filled in.
+- "What happens next" in the contact section, and a telephone link with the +44 country code.
+- Canonical URL, share image, Twitter card, theme colour, favicon, Apple touch icon, sitemap, JSON-LD, and a branded 404 page.
+- Portrait markup that swaps in a photo with one line, once the file exists.
+
+### Changed
+
+- The e-commerce badge describes the package ("Best for online shops") instead of calling it popular.
+- Package buttons name the conversation: Ask about Starter, Discuss an online shop, Book a free call.
+- CV measure is narrowed to 46rem, with 16px body text.
+- Hover lift remains on the case study only. Service, pricing, and profile cards no longer pretend to be links.
+
+### Removed
+
+- Tracked `.DS_Store`, `.vscode/last.sql`, and the duplicate `docs/CNAME` (Pages publishes the repository root, where `CNAME` stays).
+- The unused cropped project thumbnail.
+
 ## [2.1.0] — 2026-06-27
 
 ### Added
