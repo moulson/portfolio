@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## [2.3.0] — 2026-12-06
+
+### Changed
+
+- Visual direction is Crisp Cobalt: white pages, ink text, and one accent, `#2a44e6`. Gold is gone from the interface, the favicon, the touch icon, and the share image.
+- Geist and Geist Mono are self-hosted. The serif is removed. The homepage headline is type-led, up to 92px, with a faint grid behind the hero only.
+- Section labels are numbered in mono. The case study is stacked, with the full Crimson Cresties screenshot and a URL bar. The featured price card is solid ink. Radius and shadow use one system.
+- The CV and the 404 page use the same tokens. The DM portrait tile is not rendered; the portrait hook stays in the markup.
+
 ## [2.2.0] — 2026-12-05
 
 ### Fixed
