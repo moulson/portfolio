@@ -10,26 +10,35 @@
     "#services": ["services-grid"],
   };
 
+  function pageParts() {
+    return Array.prototype.filter.call(document.body.children, function (el) {
+      return el.nodeType === 1 && !el.classList.contains("modal") && el.tagName !== "SCRIPT";
+    });
+  }
+
   let activeModal = null;
   let previousFocus = null;
   let highlightTimeout = null;
-  let closeModalTimeout = null;
+
+  function setMenuOpen(isOpen) {
+    if (!toggle || !mobileNav) return;
+    mobileNav.classList.toggle("is-open", isOpen);
+    document.body.classList.toggle("nav-open", isOpen);
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+  }
 
   if (toggle && mobileNav) {
     toggle.addEventListener("click", function () {
-      const isOpen = mobileNav.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", String(isOpen));
-      toggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-      );
+      setMenuOpen(!mobileNav.classList.contains("is-open"));
     });
 
     mobileNav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
-        mobileNav.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "Open navigation menu");
+        setMenuOpen(false);
       });
     });
   }
@@ -94,15 +103,9 @@
 
   function runHighlightAction(link) {
     const href = link.getAttribute("href") || "";
-    const isMailto = href.indexOf("mailto:") === 0;
-    const isTel = href.indexOf("tel:") === 0;
     const hash = href.charAt(0) === "#" && href.length > 1 ? href : null;
     const targets = getHighlightTargets(link, hash);
-    const scrollTarget = hash
-      ? document.querySelector(hash)
-      : (isMailto || isTel) && targets.length
-        ? document.getElementById("contact")
-        : null;
+    const scrollTarget = hash ? document.querySelector(hash) : null;
 
     const highlight = function () {
       if (targets.length) {
@@ -116,8 +119,21 @@
     } else if (targets.length) {
       highlight();
     }
+  }
 
-    return { href: href, isMailto: isMailto, isTel: isTel };
+  function setPageInert(on) {
+    pageParts().forEach(function (el) {
+      el.inert = on;
+    });
+  }
+
+  function focusableIn(root) {
+    return Array.prototype.filter.call(
+      root.querySelectorAll("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])"),
+      function (el) {
+        return el.tabIndex !== -1 && (el.offsetWidth > 0 || el.offsetHeight > 0);
+      }
+    );
   }
 
   document.addEventListener("click", function (event) {
@@ -127,7 +143,7 @@
       const modalId = opener.getAttribute("data-modal-open");
       const modal = modalId ? document.getElementById(modalId) : null;
       if (modal) {
-        openModal(modal);
+        openModal(modal, opener);
       }
       return;
     }
@@ -146,54 +162,46 @@
     if (!link) return;
 
     const href = link.getAttribute("href") || "";
-    const hasHighlight = link.hasAttribute("data-highlight");
-    const isHashLink = href.charAt(0) === "#" && href.length > 1;
     const isMailto = href.indexOf("mailto:") === 0;
     const isTel = href.indexOf("tel:") === 0;
-    const hasDefaultHighlight = isHashLink && HIGHLIGHT_DEFAULTS[href];
-    const targets = getHighlightTargets(
-      link,
-      isHashLink ? href : isMailto || isTel ? "#contact" : null
-    );
+    const isHashLink = href.charAt(0) === "#" && href.length > 1;
 
-    if (!targets.length && !isHashLink) return;
-    if (!hasHighlight && !hasDefaultHighlight && !isMailto && !isTel) return;
-
-    if (isHashLink || hasHighlight || hasDefaultHighlight) {
-      event.preventDefault();
-      const result = runHighlightAction(link);
-
-      if (isHashLink) {
-        history.pushState(null, "", href);
+    if (isMailto || isTel) {
+      const targets = getHighlightTargets(link, "#contact");
+      if (targets.length) {
+        applyHighlights(targets);
       }
-
-      if (result.isMailto || result.isTel) {
-        window.setTimeout(function () {
-          window.location.href = result.href;
-        }, 850);
-      }
+      return;
     }
+
+    if (!isHashLink) return;
+
+    const hasHighlight = link.hasAttribute("data-highlight");
+    const hasDefaultHighlight = Boolean(HIGHLIGHT_DEFAULTS[href]);
+    if (!hasHighlight && !hasDefaultHighlight) return;
+
+    event.preventDefault();
+    runHighlightAction(link);
+    history.pushState(null, "", href);
   });
 
-  function openModal(modal) {
+  function openModal(modal, opener) {
     if (!modal || activeModal === modal) return;
 
-    window.clearTimeout(closeModalTimeout);
-    previousFocus = document.activeElement;
+    previousFocus = opener || document.activeElement;
     activeModal = modal;
+    modal.inert = false;
     modal.setAttribute("aria-hidden", "false");
+    setPageInert(true);
     document.body.style.overflow = "hidden";
 
+    const closeButton = modal.querySelector(".modal__close");
     requestAnimationFrame(function () {
       modal.classList.add("is-open");
+      requestAnimationFrame(function () {
+        if (closeButton) closeButton.focus();
+      });
     });
-
-    const closeButton = modal.querySelector(".modal__close");
-    if (closeButton) {
-      window.setTimeout(function () {
-        closeButton.focus();
-      }, 100);
-    }
   }
 
   function closeModal(modal) {
@@ -202,30 +210,53 @@
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
 
-    const dialog = modal.querySelector(".modal__dialog");
+    let finished = false;
     const finishClose = function () {
+      if (finished) return;
+      finished = true;
+      modal.inert = true;
+      setPageInert(false);
       document.body.style.overflow = "";
       if (activeModal === modal) {
         activeModal = null;
       }
       if (previousFocus && typeof previousFocus.focus === "function") {
         previousFocus.focus();
-        previousFocus = null;
       }
+      previousFocus = null;
     };
 
+    const dialog = modal.querySelector(".modal__dialog");
     if (dialog) {
       dialog.addEventListener("transitionend", function onEnd(e) {
+        if (e.target !== dialog) return;
         if (e.propertyName !== "opacity" && e.propertyName !== "transform") return;
         dialog.removeEventListener("transitionend", onEnd);
         finishClose();
       });
     }
 
-    closeModalTimeout = window.setTimeout(finishClose, 400);
+    window.setTimeout(finishClose, 400);
   }
 
   document.addEventListener("keydown", function (event) {
+    if (event.key === "Tab" && activeModal) {
+      const dialog = activeModal.querySelector(".modal__dialog") || activeModal;
+      const items = focusableIn(dialog);
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || !dialog.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !dialog.contains(active))) {
+        event.preventDefault();
+        first.focus();
+      }
+      return;
+    }
+
     if (event.key !== "Escape") return;
 
     if (activeModal) {
@@ -234,9 +265,7 @@
     }
 
     if (mobileNav && mobileNav.classList.contains("is-open") && toggle) {
-      mobileNav.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open navigation menu");
+      setMenuOpen(false);
       toggle.focus();
     }
   });
