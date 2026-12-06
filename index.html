@@ -4,7 +4,7 @@
     <script>document.documentElement.classList.add("js");</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#faf8f5" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
       content="Dan Moulson — freelance web designer and developer. Bespoke websites, e-commerce, hosting and ongoing support."
@@ -33,12 +33,7 @@
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/site.css" />
     <script type="application/ld+json">
       {
@@ -146,7 +141,7 @@
 
           <div class="hero__visual reveal reveal--delay-2">
             <div class="profile-card">
-              <!-- Portrait: save a 4:5 photo as /assets/img/portrait.webp and uncomment the next line. object-fit: contain keeps it uncropped. -->
+              <!-- Portrait hook, not shown in this design. A 4:5 file at /assets/img/portrait.webp plus uncommenting the next line is the swap; the hero stays type-led until the stylesheet shows .hero__visual. -->
               <!-- <img class="profile-card__photo" src="/assets/img/portrait.webp" alt="Dan Moulson, web designer and developer"> -->
               <span class="profile-card__initials" aria-hidden="true">DM</span>
               <div class="profile-card__label">
@@ -234,6 +229,7 @@
               <div class="case-study__browser">
                 <div class="case-study__chrome" aria-hidden="true">
                   <span></span><span></span><span></span>
+                  <span class="chrome-url">crimsoncresties.com</span>
                 </div>
                 <picture>
                   <source srcset="/assets/img/crimson-cresties.webp" type="image/webp" />
